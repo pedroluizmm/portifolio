@@ -69,26 +69,35 @@ Tamanhos, pesos, entrelinhas e tracking são tokens em `:root`, em [src/app/glob
 - O grid responsivo e o enquadramento do retrato com `object-fit` tiveram como referência o [portfólio de Joey Alan](https://joey-alan-portfolio.vercel.app/).
 - A relação entre cor e tipografia dialoga com o trabalho do estúdio suíço [Raffinerie](https://www.typographicposters.com/raffinerie) e com a sobreposição de planos da [coleção Prada FW 2026](https://www.prada.com/ch/en/pradasphere/fashion-shows/2026/fw-womenswear.html).
 
-## Publicação futura (não configurada)
+## Publicação no GitHub Pages
 
-`npm run build` exporta o site estático em `out/`. Nada está publicado.
+O site é um export estático (`output: "export"`): `npm run build` gera tudo em `out/`. O workflow [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) verifica (lint, tipos e formatação), gera o build e publica `out/` no GitHub Pages a cada push na `main`. Também pode ser disparado manualmente em **Actions**.
 
-### GitHub Pages em subpasta
+Endereço previsto: `https://pedroluizmm.github.io/portifolio/`
 
-Para publicar em `https://pedroluizmm.github.io/portifolio/`:
+### Primeira publicação
 
-1. Crie o repositório `portifolio` no GitHub e envie este projeto.
-2. Gere o build com as variáveis abaixo, só com a origem em `NEXT_PUBLIC_SITE_URL`:
+1. Envie o repositório local para o GitHub (já existe o repositório vazio `pedroluizmm/portifolio`):
 
    ```sh
-   NEXT_PUBLIC_SITE_URL=https://pedroluizmm.github.io NEXT_PUBLIC_BASE_PATH=/portifolio npm run build
+   git remote add origin https://github.com/pedroluizmm/portifolio.git
+   git push -u origin main
+   git push origin paletas-auditadas   # opcional: preserva as paletas alternativas
    ```
 
-3. Publique o conteúdo de `out/` pelo GitHub Actions (`actions/upload-pages-artifact` e `actions/deploy-pages`) ou numa branch `gh-pages`.
-4. Em **Settings → Pages**, escolha a origem correspondente.
+2. No GitHub, abra **Settings → Pages** e, em **Source**, escolha **GitHub Actions**.
+3. Em **Actions**, rode novamente o workflow **Deploy GitHub Pages**, ou faça um novo push. O primeiro push falha de propósito no passo `configure-pages` enquanto o Pages não estiver ativado; nada é publicado antes disso.
 
-`NEXT_PUBLIC_BASE_PATH` prefixa rotas, retrato, ícone e imagem de compartilhamento. O arquivo `public/.nojekyll` impede que o GitHub Pages ignore a pasta `_next/`.
+### Como o caminho base funciona
+
+O workflow lê do próprio GitHub Pages o caminho base (`/portifolio`) e a origem (`https://pedroluizmm.github.io`) e os passa ao build como `NEXT_PUBLIC_BASE_PATH` e `NEXT_PUBLIC_SITE_URL`. Esses valores prefixam rotas, fontes, retrato, favicon, ícone do cabeçalho, URLs canônicas, alternância de idioma e Open Graph. O arquivo `public/.nojekyll` impede que o GitHub Pages ignore a pasta `_next/`.
+
+Para simular localmente o build publicado:
+
+```sh
+NEXT_PUBLIC_SITE_URL=https://pedroluizmm.github.io NEXT_PUBLIC_BASE_PATH=/portifolio npm run build
+```
 
 ### Domínio próprio
 
-Deixe `NEXT_PUBLIC_BASE_PATH` vazio e defina `NEXT_PUBLIC_SITE_URL` com o domínio, por exemplo `https://pedromariano.dev`.
+Configure o domínio em **Settings → Pages → Custom domain**. O workflow passa a receber caminho base vazio e a origem do domínio, sem nenhuma alteração no código.
