@@ -1145,11 +1145,12 @@ summary::-webkit-details-marker {
   .hero-portrait {
     grid-row: 3;
     /*
-     * Centralizado (a margem à direita compensa as placas de cor) e
-     * limitado pela altura útil: cresce em celulares altos e mantém o
-     * rodapé do hero na primeira tela.
+     * Alinhado à coluna de texto: a aba terracota começa na mesma margem
+     * do nome. Limitado pela altura útil: cresce em celulares altos e
+     * mantém o rodapé do hero na primeira tela.
      */
-    justify-self: center;
+    justify-self: start;
+    margin-inline: var(--portrait-offset) 0;
     width: min(
       calc(100% - var(--portrait-offset) * 2),
       22rem,
