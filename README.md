@@ -54,6 +54,15 @@ Edite `src/content/portfolio.ts`.
 
 As propostas Fig & Glacier e Olive Theory estão preservadas no histórico, na tag `paletas-auditadas`.
 
+## Tipografia
+
+Duas famílias, desenhadas como par e hospedadas junto ao site via `next/font/local` (sem serviços externos), em [src/app/fonts.ts](src/app/fonts.ts):
+
+- **Instrument Sans** (400–600, largura 92% no nome da abertura): estrutura, títulos, navegação, corpo e rótulos.
+- **Instrument Serif** (regular e itálico): voz editorial, em "Mariano.", na frase do Sobre, nos projetos e no fechamento do contato.
+
+Tamanhos, pesos, entrelinhas e tracking são tokens em `:root`, em [src/app/globals.css](src/app/globals.css) (`--text-*`, `--weight-*`, `--leading-*`, `--tracking-*`). O ícone do cabeçalho reutiliza o favicon `public/assets/icon.svg`.
+
 ### Referências
 
 - A navegação e a linha do tempo, com cargos de um lado e detalhes do outro, partem do [portfólio de José Guilherme](https://jgbpedro.github.io/#resume).

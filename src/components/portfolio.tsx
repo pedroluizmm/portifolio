@@ -13,7 +13,7 @@ import { ScrollMotion } from "./motion";
 import { Navigation } from "./navigation";
 
 function SectionLabel({ children }: { children: string }) {
-  return <p className="section-label mono">{children}</p>;
+  return <p className="section-label">{children}</p>;
 }
 
 function ResumeLink({ locale }: { locale: Locale }) {
@@ -70,7 +70,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
                   <br />
                   &amp; {specialization}.
                 </p>
-                <div className="hero-links mono">
+                <div className="hero-links">
                   <a href={profile.contact.linkedin}>LinkedIn</a>
                   <a href={profile.contact.github}>GitHub</a>
                   <ResumeLink locale={locale} />
@@ -96,7 +96,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
                 </picture>
               </figure>
             </div>
-            <div className="hero-foot mono">
+            <div className="hero-foot">
               <span className="hero-location">
                 <span className="location-mark" aria-hidden="true" />
                 {profile.city[locale]}
@@ -117,7 +117,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
           tabIndex={-1}
         >
           <div className="shell section-pad about-grid">
-            <h2 className="section-label mono about-label" id="about-title">
+            <h2 className="section-label about-label" id="about-title">
               {labels.aboutTitle}
             </h2>
             <div className="about-copy">
@@ -131,13 +131,13 @@ export function Portfolio({ locale }: { locale: Locale }) {
               </div>
             </div>
             <div className="education">
-              <h3 className="mono">{labels.education}</h3>
+              <h3>{labels.education}</h3>
               <div>
                 <p>{profile.degree[locale]}</p>
                 <p>{profile.university}</p>
               </div>
               <div className="education-progress">
-                <p className="mono">
+                <p>
                   <span>{profile.educationStatus[locale]}</span>
                   {profile.educationExpected && (
                     <span>
@@ -204,7 +204,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
                       </ul>
                       {experience.technologies && (
                         <p className="experience-technologies">
-                          <span className="mono">{labels.technologies}</span>
+                          <span>{labels.technologies}</span>
                           {experience.technologies.join(", ")}
                         </p>
                       )}
@@ -264,7 +264,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
           <a className="contact-email" href={`mailto:${profile.contact.email}`}>
             {profile.contact.email}
           </a>
-          <div className="contact-links mono">
+          <div className="contact-links">
             {contacts
               .filter(({ label }) => label !== "E-mail")
               .map((link) => (
@@ -274,7 +274,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
               ))}
             <ResumeLink locale={locale} />
           </div>
-          <div className="contact-foot mono">
+          <div className="contact-foot">
             <span>{profile.name}</span>
             <span>{profile.location[locale]}</span>
             <a href="#inicio">{labels.backTop}</a>

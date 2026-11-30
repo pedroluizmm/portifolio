@@ -16,7 +16,7 @@ export function Resume({ locale }: { locale: Locale }) {
   return (
     <main className="resume light-section">
       <div className="resume-sheet">
-        <nav className="resume-tools mono" aria-label={labels.navLabel}>
+        <nav className="resume-tools" aria-label={labels.navLabel}>
           <a href={paths[locale]}>{labels.portfolio}</a>
           <a
             href={resumePaths[other]}

@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   copy,
   paths,
   profile,
   sectionIds,
+  withBase,
   type Locale,
   type SectionId,
 } from "@/content/portfolio";
@@ -61,7 +63,7 @@ export function Navigation({ locale }: { locale: Locale }) {
 
   const languageLink = (
     <a
-      className="language-link mono"
+      className="language-link"
       href={anchor === "inicio" ? paths[other] : `${paths[other]}#${anchor}`}
       hrefLang={copy[other].htmlLang}
       lang={copy[other].htmlLang}
@@ -100,11 +102,17 @@ export function Navigation({ locale }: { locale: Locale }) {
         <a
           className="brand"
           href="#inicio"
-          aria-label={`${profile.name} · ${labels.nav.inicio}`}
+          aria-label={`${profile.name} — ${labels.backTop}`}
         >
-          <span className="brand-mark" aria-hidden="true">
-            PM<span>.</span>
-          </span>
+          {/* mesmo SVG do favicon: a marca do navegador e a do site são uma só */}
+          <Image
+            className="brand-mark"
+            src={withBase("/assets/icon.svg")}
+            alt=""
+            width={64}
+            height={64}
+            priority
+          />
         </a>
         <nav className="desktop-nav" aria-label={labels.navLabel}>
           {links()}
@@ -120,7 +128,7 @@ export function Navigation({ locale }: { locale: Locale }) {
               event.currentTarget.querySelector("summary")?.focus();
             }}
           >
-            <summary className="mono">
+            <summary>
               {labels.menu}
               <span className="menu-icon" aria-hidden="true" />
             </summary>

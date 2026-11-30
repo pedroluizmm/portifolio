@@ -8,10 +8,7 @@ import {
   withBase,
   type Locale,
 } from "@/content/portfolio";
-import "@fontsource-variable/space-grotesk";
-import "@fontsource/ibm-plex-mono/latin-400.css";
-import "@fontsource/instrument-serif/latin-400.css";
-import "@fontsource/instrument-serif/latin-400-italic.css";
+import { instrumentSans, instrumentSerif } from "@/app/fonts";
 import "@/app/tokens.css";
 import "@/app/globals.css";
 
@@ -89,7 +86,10 @@ export function Document({
   children: ReactNode;
 }) {
   return (
-    <html lang={copy[locale].htmlLang}>
+    <html
+      lang={copy[locale].htmlLang}
+      className={`${instrumentSans.variable} ${instrumentSerif.variable}`}
+    >
       <body>{children}</body>
     </html>
   );

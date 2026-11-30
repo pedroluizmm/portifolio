@@ -34,7 +34,7 @@ export function PrintButton({ label }: { label: string }) {
   return (
     <button
       type="button"
-      className="print-button mono"
+      className="print-button"
       onClick={() => window.print()}
     >
       {label}

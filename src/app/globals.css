@@ -1,14 +1,46 @@
 :root {
   color-scheme: light;
-  --sans: "Space Grotesk Variable", "Arial", sans-serif;
-  --mono: "IBM Plex Mono", "Consolas", monospace;
-  --editorial: "Instrument Serif", Georgia, serif;
+  /*
+   * Tipografia: Instrument Sans (estrutura) + Instrument Serif (voz editorial).
+   * Toda definição de família, peso, tamanho, entrelinha e tracking passa
+   * por estes tokens.
+   */
+  --font-sans: var(--font-instrument-sans), Arial, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --text-caps: 0.75rem; /* rótulos em caixa alta */
+  --text-meta: 0.875rem; /* links auxiliares, cargos, botões */
+  --text-ui: 0.9375rem; /* navegação */
+  --text-body: 1rem;
+  --text-body-lg: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+  --text-heading-sm: 1.125rem; /* formação, competências */
+  --text-subtitle: clamp(1.3rem, 0.85rem + 1.45vw, 2.125rem);
+  --text-company: clamp(1.625rem, 1.05rem + 1.9vw, 2.75rem);
+  --text-project: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
+  --text-email: clamp(1.375rem, 0.75rem + 2.6vw, 3.125rem);
+  --text-section: clamp(3rem, 1.55rem + 5.9vw, 7.25rem);
+  --text-lead: clamp(3.25rem, 1.75rem + 6vw, 7.75rem);
+
+  --leading-heading: 0.95;
+  --leading-snug: 1.15;
+  --leading-body: 1.55;
+
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.03em;
+  --tracking-snug: -0.01em;
+  --tracking-serif: -0.015em;
+  --tracking-caps: 0.11em;
+
+  --duration: 0.22s;
   --gutter: clamp(1.25rem, 5.5vw, 6rem);
   --layout: 86rem;
   --header: 4.625rem;
   --section: clamp(4.5rem, 10vw, 10rem);
   --ease-out: cubic-bezier(0.18, 0.72, 0.26, 1);
-  --caps-tracking: 0.09em;
 }
 
 *,
@@ -24,9 +56,10 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--sans);
-  font-size: 1rem;
-  line-height: 1.5;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-synthesis: none;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -68,13 +101,10 @@ main:focus,
   width: min(calc(100% - var(--gutter) * 2), var(--layout));
   margin-inline: auto;
 }
-.mono {
-  font-family: var(--mono);
-}
 .display {
-  letter-spacing: -0.065em;
-  font-weight: 700;
-  line-height: 0.98;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-heading);
 }
 .section-pad {
   padding-block: var(--section);
@@ -88,11 +118,11 @@ main:focus,
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  font-size: 0.8125rem;
-  font-weight: 400;
+  font-size: var(--text-caps);
+  font-weight: var(--weight-medium);
   text-transform: uppercase;
-  letter-spacing: var(--caps-tracking);
-  line-height: 1.25;
+  letter-spacing: var(--tracking-caps);
+  line-height: 1.2;
 }
 .section-label::before {
   content: "";
@@ -103,9 +133,26 @@ main:focus,
 }
 .section-title {
   margin-top: 1.4rem;
-  font-size: clamp(3.2rem, 8.55vw, 8.1rem);
+  font-size: var(--text-section);
   max-width: 12ch;
   text-wrap: balance;
+}
+.hero-links a,
+.contact-foot a,
+.resume-tools a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.32em;
+  transition:
+    color var(--duration),
+    text-decoration-color var(--duration);
+}
+.hero-links a:hover,
+.contact-foot a:hover,
+.resume-tools a:hover {
+  color: var(--surface-key, var(--terracotta-ink));
+  text-decoration-color: currentColor;
 }
 .skip-link {
   position: fixed;
@@ -142,25 +189,29 @@ main:focus,
   border-bottom: 1px solid var(--header-line);
 }
 .brand {
-  width: max-content;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline-start: -0.25rem;
+  border-radius: 50%;
   text-decoration: none;
 }
 .brand-mark {
-  display: block;
-  padding: 0.17rem 0.37rem 0.21rem;
-  border: 1px solid currentColor;
-  font-weight: 700;
-  font-size: 1.25rem;
-  letter-spacing: -0.1em;
-  line-height: 1.15;
+  width: 2.25rem;
+  height: 2.25rem;
+  transition: transform var(--duration) var(--ease-out);
 }
-.brand-mark span {
-  color: var(--header-marker);
+.brand:hover .brand-mark {
+  transform: rotate(-8deg);
+}
+.brand:focus-visible {
+  outline-offset: 2px;
 }
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: clamp(1.2rem, 3.2vw, 3.6rem);
+  gap: clamp(1.25rem, 2.6vw, 2.5rem);
 }
 .desktop-nav a,
 .mobile-nav a {
@@ -168,20 +219,23 @@ main:focus,
   text-decoration: none;
 }
 .desktop-nav a {
-  font-size: 0.925rem;
   position: relative;
-  padding-block: 0.65rem;
+  padding: 0.8rem 0.15rem;
+  font-size: var(--text-ui);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-snug);
+  transition: color var(--duration);
 }
 .desktop-nav a::after {
   content: "";
   position: absolute;
-  bottom: 0.25rem;
-  left: 0;
-  right: 0;
+  bottom: 0.45rem;
+  left: 0.15rem;
+  right: 0.15rem;
   border-bottom: 1px solid var(--header-marker);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.22s var(--ease-out);
+  transition: transform var(--duration) var(--ease-out);
 }
 .desktop-nav a:hover,
 .desktop-nav a[aria-current],
@@ -201,12 +255,16 @@ main:focus,
 }
 .language-link {
   display: inline-flex;
-  gap: 0.42rem;
+  gap: 0.45rem;
   align-items: center;
-  padding: 0.55rem 0;
+  min-height: 2.75rem;
+  padding-inline: 0.15rem;
   color: var(--header-muted);
   text-decoration: none;
-  font-size: 0.8125rem;
+  font-size: var(--text-caps);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-caps);
+  transition: color var(--duration);
 }
 .language-link [data-current="true"] {
   color: var(--header-fg);
@@ -265,10 +323,11 @@ summary::-webkit-details-marker {
   color: var(--surface-muted);
 }
 .hero-title {
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
+  font-stretch: 92%;
   font-size: clamp(6.3rem, 10.95vw, 12.05rem);
   line-height: 0.765;
-  letter-spacing: -0.037em;
+  letter-spacing: var(--tracking-display);
   text-transform: uppercase;
 }
 .hero-stage--portrait .hero-title {
@@ -286,10 +345,12 @@ summary::-webkit-details-marker {
 .hero-line:last-child {
   margin-top: 0;
   color: var(--surface-key);
-  font-family: var(--editorial);
+  font-family: var(--font-serif);
   font-size: 1.15em;
+  font-stretch: normal;
   font-style: italic;
-  font-weight: 400;
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-serif);
   line-height: 0.8;
   text-transform: none;
 }
@@ -298,10 +359,10 @@ summary::-webkit-details-marker {
 }
 .hero-role {
   margin-top: clamp(1.2rem, 2vw, 1.9rem);
-  font-size: clamp(1.28rem, 2.2vw, 2.2rem);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.038em;
+  font-size: var(--text-subtitle);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-heading);
 }
 .hero-links {
   display: flex;
@@ -313,19 +374,10 @@ summary::-webkit-details-marker {
   border-top: 1px solid var(--surface-rule);
 }
 .hero-links a {
-  padding-block: 0.2rem;
-  font-size: 0.875rem;
+  padding-block: 0.35rem;
   color: var(--surface-muted);
-  text-decoration: underline;
-  text-decoration-color: currentColor;
-  text-underline-offset: 0.33rem;
-  transition:
-    color 0.2s,
-    text-decoration-color 0.2s;
-}
-.hero-links a:hover {
-  color: var(--surface-key);
-  text-decoration-color: currentColor;
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
 }
 .hero-portrait {
   --portrait-corner: clamp(1.25rem, 2.55vw, 2.5rem);
@@ -395,9 +447,10 @@ summary::-webkit-details-marker {
   padding-block: 1.2rem;
   min-height: 4.5rem;
   border-top: 1px solid var(--surface-rule);
-  font-size: 0.8125rem;
+  font-size: var(--text-caps);
+  font-weight: var(--weight-medium);
   text-transform: uppercase;
-  letter-spacing: var(--caps-tracking);
+  letter-spacing: var(--tracking-caps);
 }
 .hero-location,
 .hero-scroll {
@@ -427,8 +480,9 @@ summary::-webkit-details-marker {
   border-radius: 50%;
 }
 .hero-scroll {
-  min-height: 2rem;
+  min-height: 2.75rem;
   text-decoration: none;
+  transition: color var(--duration);
 }
 .hero-scroll:hover {
   color: var(--surface-key);
@@ -439,7 +493,7 @@ summary::-webkit-details-marker {
   height: 1rem;
   background: currentColor;
   transform-origin: top;
-  transition: transform 0.22s;
+  transition: transform var(--duration) var(--ease-out);
 }
 .hero-scroll:hover .scroll-mark {
   transform: scaleY(1.4);
@@ -463,11 +517,11 @@ summary::-webkit-details-marker {
 }
 .about-lead {
   max-width: 15.5ch;
-  font-family: var(--editorial);
-  font-size: clamp(3.5rem, 7.6vw, 8rem);
-  font-weight: 400;
-  line-height: 0.945;
-  letter-spacing: -0.035em;
+  font-family: var(--font-serif);
+  font-size: var(--text-lead);
+  font-weight: var(--weight-regular);
+  line-height: 0.95;
+  letter-spacing: var(--tracking-serif);
 }
 .about-description {
   max-width: 49rem;
@@ -475,7 +529,8 @@ summary::-webkit-details-marker {
   display: grid;
   gap: 1rem 1.8rem;
   color: var(--surface-muted);
-  font-size: clamp(1.02rem, 1.43vw, 1.22rem);
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body);
 }
 .education {
   grid-area: education;
@@ -486,15 +541,16 @@ summary::-webkit-details-marker {
   color: var(--espresso);
 }
 .education h3 {
-  margin-bottom: 0.6rem;
-  font-size: 0.8125rem;
-  font-weight: 400;
+  margin-bottom: 0.7rem;
+  font-size: var(--text-caps);
+  font-weight: var(--weight-medium);
   text-transform: uppercase;
-  letter-spacing: var(--caps-tracking);
+  letter-spacing: var(--tracking-caps);
 }
 .education h3 + div p:first-child {
-  font-size: 1.12rem;
-  font-weight: 700;
+  font-size: var(--text-heading-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-snug);
   line-height: 1.3;
 }
 .education h3 + div p + p {
@@ -508,8 +564,9 @@ summary::-webkit-details-marker {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  font-size: 0.6875rem;
-  letter-spacing: var(--caps-tracking);
+  font-size: var(--text-caps);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
 }
 .education-track {
@@ -542,7 +599,6 @@ summary::-webkit-details-marker {
 }
 .experience-inner .section-title {
   max-width: 16ch;
-  font-size: clamp(3rem, 7.65vw, 7.1rem);
   text-wrap: initial;
 }
 .experience-list {
@@ -577,7 +633,10 @@ summary::-webkit-details-marker {
 .experience-entry::before {
   content: "";
   position: absolute;
-  inset-block-start: calc(var(--experience-pad) + 0.68rem);
+  /* centro óptico da primeira linha do nome da empresa */
+  inset-block-start: calc(
+    var(--experience-pad) + var(--text-company) * 0.51 - 0.325rem
+  );
   inset-inline-start: var(--experience-axis);
   width: 0.65rem;
   height: 0.65rem;
@@ -589,15 +648,16 @@ summary::-webkit-details-marker {
   text-align: end;
 }
 .experience-company {
-  font-size: clamp(1.6rem, 3.15vw, 3rem);
-  line-height: 1.04;
-  letter-spacing: -0.065em;
+  font-size: var(--text-company);
+  font-weight: var(--weight-semibold);
+  line-height: 1.02;
+  letter-spacing: var(--tracking-heading);
 }
 .experience-role {
-  margin-top: 0.55rem;
+  margin-top: 0.6rem;
   color: var(--surface-muted);
-  font-family: var(--mono);
-  font-size: 0.85rem;
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
   line-height: 1.35;
 }
 .experience-details {
@@ -607,11 +667,11 @@ summary::-webkit-details-marker {
 .experience-details h4 {
   margin-bottom: 0.4rem;
   color: var(--surface-ink);
-  font-family: var(--editorial);
-  font-size: clamp(1.9rem, 3.1vw, 2.75rem);
-  font-weight: 400;
+  font-family: var(--font-serif);
+  font-size: var(--text-project);
+  font-weight: var(--weight-regular);
   line-height: 1;
-  letter-spacing: -0.015em;
+  letter-spacing: var(--tracking-serif);
 }
 .experience-details ul {
   display: grid;
@@ -624,13 +684,14 @@ summary::-webkit-details-marker {
   padding: 0.7rem 0.85rem;
   background: var(--powder);
   color: var(--espresso);
-  font-size: 0.9rem;
+  font-size: var(--text-meta);
 }
 .experience-technologies span {
   display: block;
-  margin-bottom: 0.2rem;
-  font-size: 0.75rem;
-  letter-spacing: var(--caps-tracking);
+  margin-bottom: 0.25rem;
+  font-size: var(--text-caps);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
 }
 
@@ -640,7 +701,6 @@ summary::-webkit-details-marker {
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
 }
 .skills .section-title {
-  font-size: clamp(3.45rem, 7vw, 7rem);
   text-wrap: wrap;
 }
 .skills-list {
@@ -655,10 +715,10 @@ summary::-webkit-details-marker {
   border-bottom: 1px solid var(--surface-rule);
 }
 .skills-list dt {
-  font-size: 1.12rem;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
-  font-weight: 700;
+  font-size: var(--text-heading-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-snug);
+  line-height: 1.25;
 }
 .skills-list dd {
   color: var(--surface-muted);
@@ -684,7 +744,7 @@ summary::-webkit-details-marker {
 }
 .contact-title {
   margin-block: 1.7rem 2.4rem;
-  font-size: clamp(3rem, 7.95vw, 8.75rem);
+  font-size: var(--text-section);
 }
 .contact-title span,
 .contact-title em {
@@ -693,27 +753,25 @@ summary::-webkit-details-marker {
 }
 .contact-title em {
   color: var(--surface-key);
-  font-family: var(--editorial);
+  font-family: var(--font-serif);
   font-size: 1.17em;
-  font-weight: 400;
-  letter-spacing: -0.032em;
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-serif);
   line-height: 0.92;
 }
 .contact-email {
   display: inline-block;
-  font-size: clamp(1.25rem, 3.35vw, 3.25rem);
-  letter-spacing: -0.05em;
-  line-height: 1.15;
-  font-weight: 600;
-  text-underline-offset: 0.15em;
+  font-size: var(--text-email);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-snug);
   text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.16em;
   overflow-wrap: anywhere;
-}
-.contact-email {
-  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
   transition:
-    color 0.2s,
-    text-decoration-color 0.2s;
+    color var(--duration),
+    text-decoration-color var(--duration);
 }
 .contact-email:hover {
   color: var(--surface-key);
@@ -726,19 +784,21 @@ summary::-webkit-details-marker {
   margin-block: 2.1rem clamp(3.5rem, 8vw, 7rem);
 }
 .contact-links a {
-  font-size: 0.875rem;
-  padding: 0.55rem 0.85rem;
-  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
   border: 1px solid var(--surface-rule);
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
   transition:
-    background-color 0.2s,
-    color 0.2s,
-    border-color 0.2s;
+    background-color var(--duration),
+    color var(--duration),
+    border-color var(--duration);
 }
 .contact-links a:hover {
   border-color: var(--surface-ink);
-}
-.contact-links a:hover {
   background: var(--surface-ink);
   color: var(--surface);
 }
@@ -752,14 +812,11 @@ summary::-webkit-details-marker {
   flex-wrap: wrap;
   gap: 0.75rem 1.4rem;
   padding-block: 1.4rem;
-  font-size: 0.8125rem;
-}
-.contact-foot a {
-  text-underline-offset: 0.22rem;
-  transition: color 0.2s;
-}
-.contact-foot a:hover {
-  color: var(--surface-key);
+  color: var(--surface-muted);
+  font-size: var(--text-caps);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
 }
 
 .resume {
@@ -777,16 +834,17 @@ summary::-webkit-details-marker {
   gap: 0.75rem 1.35rem;
   padding-bottom: 1.4rem;
   border-bottom: 1px solid var(--line-light);
-  font-size: 0.875rem;
-}
-.resume-tools a {
-  text-underline-offset: 0.3em;
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
 }
 .print-button {
   background: var(--ink);
   color: var(--paper);
   border: 0;
-  padding: 0.65rem 0.85rem;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
   cursor: pointer;
   margin-left: auto;
 }
@@ -798,8 +856,9 @@ summary::-webkit-details-marker {
 }
 .resume-head h1 {
   font-size: clamp(2.4rem, 6.35vw, 4.6rem);
+  font-weight: var(--weight-semibold);
   line-height: 0.96;
-  letter-spacing: -0.075em;
+  letter-spacing: var(--tracking-display);
 }
 .resume-role {
   margin-top: 0.65rem;
@@ -821,10 +880,16 @@ summary::-webkit-details-marker {
   gap: 0.6rem 1rem;
 }
 .resume-section > h2 {
-  font-size: 1rem;
+  font-size: var(--text-caps);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  padding-top: 0.2rem;
 }
 .resume-section h3 {
-  font-size: 1.125rem;
+  font-size: var(--text-heading-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-snug);
   line-height: 1.25;
 }
 .resume-section p + p {
@@ -843,7 +908,7 @@ summary::-webkit-details-marker {
   gap: 0.32rem;
 }
 .resume-skills dt {
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   display: inline;
 }
 .resume-skills dd {
@@ -934,6 +999,13 @@ summary::-webkit-details-marker {
   }
 }
 
+/* abaixo de 900 px a coluna do título não comporta "practice." / "técnica." */
+@media (max-width: 900px) {
+  .skills-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (min-width: 1000px) {
   .about-description {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -996,9 +1068,13 @@ summary::-webkit-details-marker {
     display: flex;
     align-items: center;
     gap: 0.55rem;
-    padding: 0.65rem 0 0.65rem 0.7rem;
+    min-height: 2.75rem;
+    padding-inline: 0.85rem 0;
     border-left: 1px solid var(--header-line);
-    font-size: 0.8125rem;
+    font-size: var(--text-caps);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
   }
   .menu-icon {
     display: grid;
@@ -1011,7 +1087,7 @@ summary::-webkit-details-marker {
     height: 1px;
     content: "";
     background: currentColor;
-    transition: transform 0.2s;
+    transition: transform var(--duration) var(--ease-out);
   }
   .mobile-menu[open] .menu-icon::before {
     transform: translateY(2px) rotate(45deg);
@@ -1033,7 +1109,9 @@ summary::-webkit-details-marker {
     display: block;
     padding-block: 0.8rem;
     border-bottom: 1px solid var(--header-line);
-    font-size: 1.35rem;
+    font-size: 1.375rem;
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-heading);
   }
   .hero-layout {
     min-height: 100svh;
@@ -1044,7 +1122,7 @@ summary::-webkit-details-marker {
   }
   .hero-stage--portrait {
     grid-template-columns: minmax(0, 1fr);
-    padding-block: clamp(1.7rem, 4.85svh, 3.25rem) 1.2rem;
+    padding-block: clamp(1.7rem, 4.85svh, 3.25rem) 0.85rem;
   }
   .hero-content {
     display: contents;
@@ -1067,14 +1145,18 @@ summary::-webkit-details-marker {
   .hero-portrait {
     grid-row: 3;
     /* compensa o nome maior: mantém o rodapé do hero na primeira tela */
-    width: min(68vw, 22rem, calc((100svh - 29rem) * 0.8));
-    margin-block: 0.5rem 1.5rem;
+    width: min(68vw, 22rem, calc((100svh - 30rem) * 0.8));
+    margin-block: 0.35rem 1.2rem;
   }
   .hero-role {
     grid-row: 4;
     z-index: 1;
     margin-top: 0;
     font-size: clamp(1.25rem, 5.4vw, 2rem);
+  }
+  .brand-mark {
+    width: 2rem;
+    height: 2rem;
   }
   .hero-links {
     grid-row: 5;
@@ -1084,8 +1166,7 @@ summary::-webkit-details-marker {
   .hero-foot {
     min-height: 3.65rem;
     padding-block: 0.7rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.025em;
+    letter-spacing: 0.06em;
   }
   .about-grid,
   .skills-grid {
@@ -1137,6 +1218,10 @@ summary::-webkit-details-marker {
 @media (max-width: 370px) {
   .section-title {
     font-size: clamp(2.55rem, 13.55vw, 3.2rem);
+  }
+  .contact-foot,
+  .hero-foot {
+    letter-spacing: 0.04em;
   }
   .hero-location,
   .hero-scroll {
