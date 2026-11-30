@@ -36,7 +36,7 @@ Edite `src/content/portfolio.ts`.
 
 - **Trajetória profissional**: `experiences` reúne empresas, cargos, projetos e contribuições. Preencha `technologies` só com ferramentas confirmadas.
 - **Formação**: `degree` e `educationStatus` descrevem o bacharelado em andamento. `educationProgress` (de 0 a 1) controla a barra do card. Para exibir a conclusão prevista, defina `educationExpected` com o ano.
-- **Contatos**: `contact` reúne e-mail, WhatsApp, LinkedIn e GitHub.
+- **Contatos**: `contact` reúne e-mail, LinkedIn e GitHub.
 - **Retrato**: `profile.portrait` aponta para as versões WebP em `public/assets/`. O fundo da foto é aquecido só por CSS, com multiplicação sobre um branco quente; o arquivo original não é alterado.
 - **Currículo**: preencha `profile.resume` para apontar os links a PDFs oficiais. Sem eles, os links levam à versão imprimível.
 

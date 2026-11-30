@@ -35,9 +35,6 @@ export function Resume({ locale }: { locale: Locale }) {
             <a href={`mailto:${profile.contact.email}`}>
               {profile.contact.email}
             </a>
-            <a href={profile.contact.whatsapp.href}>
-              {profile.contact.whatsapp.display}
-            </a>
             <a href={profile.contact.linkedin}>LinkedIn</a>
             <a href={profile.contact.github}>GitHub</a>
           </address>

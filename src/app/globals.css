@@ -711,35 +711,15 @@ summary::-webkit-details-marker {
   text-decoration-thickness: 1px;
   overflow-wrap: anywhere;
 }
-.contact-email,
-.contact-phone {
+.contact-email {
   text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
   transition:
     color 0.2s,
     text-decoration-color 0.2s;
 }
-.contact-email:hover,
-.contact-phone:hover {
+.contact-email:hover {
   color: var(--surface-key);
   text-decoration-color: currentColor;
-}
-.contact-phone {
-  display: flex;
-  width: fit-content;
-  align-items: baseline;
-  gap: 0.8rem;
-  margin-top: 0.85rem;
-  font-size: clamp(1rem, 1.55vw, 1.35rem);
-  letter-spacing: -0.02em;
-  text-underline-offset: 0.22em;
-}
-.contact-phone span {
-  /* inline-block impede que o sublinhado do link alcance o rótulo */
-  display: inline-block;
-  color: var(--surface-muted);
-  font-size: 0.75rem;
-  letter-spacing: var(--caps-tracking);
-  text-transform: uppercase;
 }
 .contact-links {
   display: flex;

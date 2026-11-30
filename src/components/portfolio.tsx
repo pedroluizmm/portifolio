@@ -264,13 +264,9 @@ export function Portfolio({ locale }: { locale: Locale }) {
           <a className="contact-email" href={`mailto:${profile.contact.email}`}>
             {profile.contact.email}
           </a>
-          <a className="contact-phone" href={profile.contact.whatsapp.href}>
-            <span className="mono">WhatsApp</span>
-            {profile.contact.whatsapp.display}
-          </a>
           <div className="contact-links mono">
             {contacts
-              .filter(({ label }) => label !== "E-mail" && label !== "WhatsApp")
+              .filter(({ label }) => label !== "E-mail")
               .map((link) => (
                 <a key={link.href} href={link.href}>
                   {link.label}

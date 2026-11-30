@@ -31,10 +31,6 @@ type Experience = {
 
 const contact = {
   email: "pedrolmm123321@gmail.com",
-  whatsapp: {
-    display: "",
-    href: "",
-  },
   linkedin: "https://www.linkedin.com/in/pedro-luiz-moreira-mariano/",
   github: "https://github.com/pedroluizmm",
 };
@@ -320,6 +316,5 @@ export const copy: Localized<Copy> = {
 export const contacts = [
   { label: "LinkedIn", href: contact.linkedin },
   { label: "GitHub", href: contact.github },
-  { label: "WhatsApp", href: contact.whatsapp.href },
   { label: "E-mail", href: `mailto:${contact.email}` },
 ];
