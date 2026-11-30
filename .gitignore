@@ -1,0 +1,22 @@
+# dependências
+node_modules/
+
+# build e cache do Next.js
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# variáveis de ambiente (o exemplo é versionado)
+.env*
+!.env.example
+
+# ferramentas locais e capturas de auditoria
+.playwright-mcp/
+preview/
+
+# logs e sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

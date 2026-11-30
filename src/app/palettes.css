@@ -1,0 +1,133 @@
+:root,
+[data-preview="fig-glacier"] {
+  --tone-ink: #291f30;
+  --tone-canvas: #f3ede5;
+  --tone-cool: #b8d9ee;
+  --tone-warm: #e5a16f;
+  --tone-mid: #887a91;
+}
+
+[data-palette="espresso-club"],
+:root:has([data-palette="espresso-club"]),
+[data-preview="espresso-club"] {
+  --tone-ink: #30221f;
+  --tone-canvas: #f0e5d5;
+  --tone-cool: #c2d4e8;
+  --tone-warm: #e9ba76;
+  --tone-mid: #be6048;
+}
+
+[data-palette="olive-theory"],
+:root:has([data-palette="olive-theory"]),
+[data-preview="olive-theory"] {
+  --tone-ink: #292f24;
+  --tone-canvas: #f2eddf;
+  --tone-cool: #d2bbe8;
+  --tone-warm: #aeb58a;
+  --tone-mid: #aeb58a;
+}
+
+.portfolio {
+  --hero-surface: var(--tone-ink);
+  --hero-ink: var(--tone-canvas);
+  --hero-key: var(--tone-cool);
+  --hero-field: color-mix(in srgb, var(--tone-mid) 28%, var(--hero-surface));
+  --portrait-mat: var(--tone-cool);
+  --portrait-edge: var(--tone-warm);
+  --about-surface: var(--tone-canvas);
+  --education-surface: color-mix(
+    in srgb,
+    var(--tone-warm) 26%,
+    var(--tone-canvas)
+  );
+  --experience-surface: color-mix(
+    in srgb,
+    var(--tone-mid) 16%,
+    var(--tone-canvas)
+  );
+  --experience-ink: var(--tone-ink);
+  --experience-key: var(--tone-ink);
+  --tech-surface: var(--tone-cool);
+  --skills-surface: var(--tone-cool);
+  /* Encerramento em ameixa crepuscular: distinto da abertura, sem campo saturado. */
+  --contact-surface: color-mix(in srgb, var(--tone-mid) 30%, var(--tone-ink));
+  --contact-ink: var(--tone-canvas);
+  --contact-key: var(--tone-warm);
+}
+
+[data-palette="espresso-club"] {
+  --hero-surface: var(--tone-canvas);
+  --hero-ink: var(--tone-ink);
+  --hero-key: #843d30;
+  --hero-field: var(--tone-cool);
+  --portrait-mat: var(--tone-warm);
+  --portrait-edge: var(--tone-mid);
+  --education-surface: color-mix(
+    in srgb,
+    var(--tone-warm) 40%,
+    var(--tone-canvas)
+  );
+  --experience-surface: var(--tone-ink);
+  --experience-ink: var(--tone-canvas);
+  --experience-key: var(--tone-warm);
+  /* Terracota torrada: o tijolo original (#80382c) saturava o encerramento. */
+  --contact-surface: color-mix(in srgb, var(--tone-mid) 35%, var(--tone-ink));
+  --contact-ink: var(--tone-canvas);
+  --contact-key: var(--tone-warm);
+}
+
+[data-palette="olive-theory"] {
+  --hero-surface: var(--tone-cool);
+  --hero-ink: var(--tone-ink);
+  --hero-key: var(--tone-ink);
+  --hero-field: color-mix(in srgb, var(--tone-cool) 81%, var(--tone-ink));
+  --portrait-mat: var(--tone-ink);
+  --portrait-edge: var(--tone-warm);
+  --education-surface: color-mix(
+    in srgb,
+    var(--tone-cool) 32%,
+    var(--tone-canvas)
+  );
+  --experience-surface: var(--tone-warm);
+  --tech-surface: var(--tone-canvas);
+  --skills-surface: var(--tone-canvas);
+  --contact-surface: var(--tone-ink);
+  --contact-ink: var(--tone-canvas);
+  --contact-key: var(--tone-cool);
+}
+
+.portfolio,
+:is([data-surface="hero"], .site-header[data-theme="hero"]) {
+  --surface: var(--hero-surface);
+  --surface-ink: var(--hero-ink);
+  --surface-key: var(--hero-key);
+}
+
+:is([data-surface="about"], .site-header[data-theme="about"]) {
+  --surface: var(--about-surface);
+  --surface-ink: var(--tone-ink);
+  --surface-key: var(--tone-ink);
+}
+
+:is([data-surface="experience"], .site-header[data-theme="experience"]) {
+  --surface: var(--experience-surface);
+  --surface-ink: var(--experience-ink);
+  --surface-key: var(--experience-key);
+}
+
+:is([data-surface="skills"], .site-header[data-theme="skills"]) {
+  --surface: var(--skills-surface);
+  --surface-ink: var(--tone-ink);
+  --surface-key: var(--tone-ink);
+}
+
+:is([data-surface="contact"], .site-header[data-theme="contact"]) {
+  --surface: var(--contact-surface);
+  --surface-ink: var(--contact-ink);
+  --surface-key: var(--contact-key);
+}
+
+:where(.portfolio, .portfolio [data-surface], .portfolio .site-header) {
+  --surface-muted: color-mix(in srgb, var(--surface-ink) 88%, var(--surface));
+  --surface-rule: color-mix(in srgb, var(--surface-ink) 29%, var(--surface));
+}
