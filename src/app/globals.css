@@ -250,14 +250,6 @@ summary::-webkit-details-marker {
   column-gap: clamp(1.5rem, 4vw, 4.5rem);
   padding-block: clamp(2.1rem, 5svh, 4rem);
 }
-.hero-stage--portrait::before {
-  position: absolute;
-  z-index: -1;
-  /* sangra até a borda da viewport em vez de parar no meio da margem */
-  inset: 9% calc((100vw - 100%) / -2) 7% 61%;
-  background: var(--powder);
-  content: "";
-}
 .hero-content {
   position: relative;
   z-index: 1;
@@ -342,9 +334,13 @@ summary::-webkit-details-marker {
   isolation: isolate;
   justify-self: end;
   /* a coluna define a largura; a altura útil da tela limita o retrato */
-  width: min(100%, 33.5rem, max(16rem, calc((100svh - 15rem) * 0.8)));
+  width: min(
+    calc(100% - var(--portrait-offset) * 2),
+    33.5rem,
+    max(16rem, calc((100svh - 15rem) * 0.8))
+  );
   aspect-ratio: 4 / 5;
-  margin-inline-end: var(--portrait-offset);
+  margin-inline-end: calc(var(--portrait-offset) * 2);
 }
 .hero-portrait::before {
   content: "";
@@ -353,6 +349,8 @@ summary::-webkit-details-marker {
   inset: 12% calc(var(--portrait-offset) * -1) calc(var(--portrait-offset) * -1)
     15%;
   background: var(--caramel);
+  box-shadow: var(--portrait-offset) calc(var(--portrait-offset) * -1) 0
+    var(--powder);
 }
 .hero-portrait::after {
   content: "";
@@ -927,12 +925,9 @@ summary::-webkit-details-marker {
   .hero-layout {
     min-height: max(42rem, 100svh);
   }
-  /* ~1024 px: o retrato ficava pequeno diante do campo azul */
+  /* ~1024 px: equilibra a proporção entre título e retrato */
   .hero-stage--portrait {
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  }
-  .hero-stage--portrait::before {
-    inset-inline-start: 58%;
   }
   .skills-list > div {
     grid-template-columns: 1fr;
@@ -946,9 +941,6 @@ summary::-webkit-details-marker {
 }
 
 @media (761px <= width <= 900px) and (min-height: 850px) and (orientation: portrait) {
-  .hero-stage--portrait::before {
-    display: none;
-  }
   .hero-stage--portrait {
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     column-gap: 1.5rem;
@@ -979,7 +971,7 @@ summary::-webkit-details-marker {
   }
   .hero-portrait {
     grid-area: 3 / 2 / 5 / 3;
-    width: min(calc(100% - var(--portrait-offset)), 23rem);
+    width: min(calc(100% - var(--portrait-offset) * 2), 23rem);
     margin-top: 1.25rem;
   }
 }
@@ -1053,9 +1045,6 @@ summary::-webkit-details-marker {
   .hero-stage--portrait {
     grid-template-columns: minmax(0, 1fr);
     padding-block: clamp(1.7rem, 4.85svh, 3.25rem) 1.2rem;
-  }
-  .hero-stage--portrait::before {
-    display: none;
   }
   .hero-content {
     display: contents;
