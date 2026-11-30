@@ -3,29 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import {
   copy,
+  paths,
   profile,
   sectionIds,
   type Locale,
   type SectionId,
 } from "@/content/portfolio";
-import {
-  paletteOptions,
-  palettePath,
-  type PaletteId,
-} from "@/content/palettes";
 
-export function Navigation({
-  locale,
-  palette,
-}: {
-  locale: Locale;
-  palette: PaletteId;
-}) {
+export function Navigation({ locale }: { locale: Locale }) {
   const labels = copy[locale];
   const other = locale === "pt" ? "en" : "pt";
   const header = useRef<HTMLElement>(null);
   const menu = useRef<HTMLDetailsElement>(null);
-  const paletteMenu = useRef<HTMLDetailsElement>(null);
   const [active, setActive] = useState<SectionId>("inicio");
   const [theme, setTheme] = useState("hero");
   const [anchor, setAnchor] = useState("inicio");
@@ -73,7 +62,7 @@ export function Navigation({
   const languageLink = (
     <a
       className="language-link mono"
-      href={palettePath(other, palette, anchor)}
+      href={anchor === "inicio" ? paths[other] : `${paths[other]}#${anchor}`}
       hrefLang={copy[other].htmlLang}
       lang={copy[other].htmlLang}
       aria-label={other === "en" ? "View in English" : "Ver em português"}
@@ -121,56 +110,10 @@ export function Navigation({
           {links()}
         </nav>
         <div className="header-controls">
-          <details
-            className="palette-menu"
-            ref={paletteMenu}
-            onToggle={(event) => {
-              if (event.currentTarget.open && menu.current)
-                menu.current.open = false;
-            }}
-            onKeyDown={(event) => {
-              if (event.key !== "Escape" || !event.currentTarget.open) return;
-              event.currentTarget.open = false;
-              event.currentTarget.querySelector("summary")?.focus();
-            }}
-          >
-            <summary className="palette-trigger mono">
-              <span className="palette-icon" aria-hidden="true" />
-              {locale === "pt" ? "Paletas" : "Palettes"}
-            </summary>
-            <nav
-              className="palette-options"
-              aria-label={
-                locale === "pt" ? "Paletas de cores" : "Color palettes"
-              }
-            >
-              {paletteOptions.map(({ id, name }) => (
-                <a
-                  key={id}
-                  href={palettePath(locale, id, anchor)}
-                  aria-current={palette === id ? "true" : undefined}
-                  onClick={() => {
-                    if (paletteMenu.current) paletteMenu.current.open = false;
-                  }}
-                >
-                  <span
-                    className="palette-sample"
-                    data-preview={id}
-                    aria-hidden="true"
-                  />
-                  {name}
-                </a>
-              ))}
-            </nav>
-          </details>
           {languageLink}
           <details
             className="mobile-menu"
             ref={menu}
-            onToggle={(event) => {
-              if (event.currentTarget.open && paletteMenu.current)
-                paletteMenu.current.open = false;
-            }}
             onKeyDown={(event) => {
               if (event.key !== "Escape" || !event.currentTarget.open) return;
               event.currentTarget.open = false;

@@ -1,4 +1,11 @@
 export type Locale = "pt" | "en";
+
+/**
+ * Prefixo de publicação em subpasta (ex.: GitHub Pages em /portifolio).
+ * Vazio no desenvolvimento e em domínio próprio; veja o README.
+ */
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+export const withBase = (path: string) => `${basePath}${path}`;
 type Localized<T> = Record<Locale, T>;
 
 type Photo = {
@@ -24,6 +31,10 @@ type Experience = {
 
 const contact = {
   email: "pedrolmm123321@gmail.com",
+  whatsapp: {
+    display: "",
+    href: "",
+  },
   linkedin: "https://www.linkedin.com/in/pedro-luiz-moreira-mariano/",
   github: "https://github.com/pedroluizmm",
 };
@@ -36,8 +47,11 @@ export const profile: {
   city: Localized<string>;
   university: string;
   degree: Localized<string>;
+  educationStatus: Localized<string>;
+  educationProgress: number;
+  educationExpected: number | null;
   contact: typeof contact;
-  portrait: Portrait | null;
+  portrait: Portrait;
   resume: Localized<string | null>;
 } = {
   name: "Pedro Mariano",
@@ -50,15 +64,23 @@ export const profile: {
     pt: "Bacharelado em Ciência da Computação",
     en: "BSc in Computer Science",
   },
+  educationStatus: { pt: "Em andamento", en: "In progress" },
+  /**
+   * Andamento do curso entre 0 e 1, usado só pela barra do card de
+   * formação. Ajuste para o andamento real.
+   */
+  educationProgress: 0.7,
+  /** Ano previsto de conclusão. Fica oculto enquanto for null. */
+  educationExpected: null,
   contact,
   portrait: {
-    src: "/assets/pedro-mariano-1024.webp",
+    src: withBase("/assets/pedro-mariano-1024.webp"),
     width: 1024,
     height: 1536,
     alt: { pt: "Retrato de Pedro Mariano", en: "Portrait of Pedro Mariano" },
     variants: [
-      { src: "/assets/pedro-mariano-400.webp", width: 400 },
-      { src: "/assets/pedro-mariano-720.webp", width: 720 },
+      { src: withBase("/assets/pedro-mariano-400.webp"), width: 400 },
+      { src: withBase("/assets/pedro-mariano-720.webp"), width: 720 },
     ],
   },
   resume: { pt: null, en: null },
@@ -192,10 +214,13 @@ export const sectionIds = [
   "contato",
 ] as const;
 export type SectionId = (typeof sectionIds)[number];
-export const paths = { pt: "/", en: "/en/" } satisfies Localized<string>;
+export const paths = {
+  pt: withBase("/"),
+  en: withBase("/en/"),
+} satisfies Localized<string>;
 export const resumePaths = {
-  pt: "/curriculo/",
-  en: "/en/resume/",
+  pt: withBase("/curriculo/"),
+  en: withBase("/en/resume/"),
 } satisfies Localized<string>;
 
 type Copy = {
@@ -207,12 +232,11 @@ type Copy = {
   resume: string;
   resumePrint: string;
   portfolio: string;
-  pauseHero: string;
-  playHero: string;
   aboutTitle: string;
   aboutLead: string;
   aboutParagraphs: readonly string[];
   education: string;
+  educationExpected: string;
   experienceLabel: string;
   experienceTitle: string;
   technologies: string;
@@ -239,8 +263,6 @@ export const copy: Localized<Copy> = {
     resume: "Currículo",
     resumePrint: "Imprimir ou salvar em PDF",
     portfolio: "Portfólio profissional",
-    pauseHero: "Pausar animação",
-    playHero: "Retomar animação",
     aboutTitle: "Sobre mim",
     aboutLead: "Engenharia de software para resolver problemas reais.",
     aboutParagraphs: [
@@ -248,6 +270,7 @@ export const copy: Localized<Copy> = {
       "Na minha trajetória, ajudei a desenvolver e evoluir soluções corporativas em equipes multidisciplinares, contribuindo para decisões técnicas e de produto.",
     ],
     education: "Formação",
+    educationExpected: "Conclusão prevista",
     experienceLabel: "Experiência",
     experienceTitle: "Trajetória profissional.",
     technologies: "Tecnologias",
@@ -273,8 +296,6 @@ export const copy: Localized<Copy> = {
     resume: "Résumé",
     resumePrint: "Print or save as PDF",
     portfolio: "Professional portfolio",
-    pauseHero: "Pause animation",
-    playHero: "Resume animation",
     aboutTitle: "About me",
     aboutLead: "Software engineering for real-world problems.",
     aboutParagraphs: [
@@ -282,6 +303,7 @@ export const copy: Localized<Copy> = {
       "I’ve helped build and improve enterprise software alongside cross-functional teams, contributing to both technical and product decisions.",
     ],
     education: "Education",
+    educationExpected: "Expected",
     experienceLabel: "Experience",
     experienceTitle: "Professional experience.",
     technologies: "Technologies",
@@ -298,5 +320,6 @@ export const copy: Localized<Copy> = {
 export const contacts = [
   { label: "LinkedIn", href: contact.linkedin },
   { label: "GitHub", href: contact.github },
+  { label: "WhatsApp", href: contact.whatsapp.href },
   { label: "E-mail", href: `mailto:${contact.email}` },
 ];

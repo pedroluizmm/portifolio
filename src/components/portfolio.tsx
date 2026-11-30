@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { defaultPalette, type PaletteId } from "@/content/palettes";
+import type { CSSProperties } from "react";
 import {
   contacts,
   copy,
@@ -11,7 +11,6 @@ import {
 } from "@/content/portfolio";
 import { ScrollMotion } from "./motion";
 import { Navigation } from "./navigation";
-import { TechStack } from "./tech-stack";
 
 function SectionLabel({ children }: { children: string }) {
   return <p className="section-label mono">{children}</p>;
@@ -25,16 +24,10 @@ function ResumeLink({ locale }: { locale: Locale }) {
   );
 }
 
-export function Portfolio({
-  locale,
-  palette = defaultPalette.id,
-}: {
-  locale: Locale;
-  palette?: PaletteId;
-}) {
+export function Portfolio({ locale }: { locale: Locale }) {
   const labels = copy[locale];
   const portrait = profile.portrait;
-  const portraitSrcSet = portrait?.variants
+  const portraitSrcSet = portrait.variants
     ? [...portrait.variants, portrait]
         .map(({ src, width }) => `${src} ${width}w`)
         .join(", ")
@@ -43,11 +36,11 @@ export function Portfolio({
   const [profession, specialization] = profile.title.split(" & ");
 
   return (
-    <div className="portfolio" data-palette={palette}>
+    <div className="portfolio">
       <a className="skip-link" href="#conteudo">
         {labels.skip}
       </a>
-      <Navigation locale={locale} palette={palette} />
+      <Navigation locale={locale} />
       <ScrollMotion />
       <main id="conteudo" tabIndex={-1}>
         <section
@@ -58,11 +51,7 @@ export function Portfolio({
           tabIndex={-1}
         >
           <div className="shell hero-layout">
-            <div
-              className={
-                portrait ? "hero-stage hero-stage--portrait" : "hero-stage"
-              }
-            >
+            <div className="hero-stage hero-stage--portrait">
               <div className="hero-content">
                 <SectionLabel>{labels.portfolio}</SectionLabel>
                 <h1 id="hero-title" className="hero-title">
@@ -87,34 +76,25 @@ export function Portfolio({
                   <ResumeLink locale={locale} />
                 </div>
               </div>
-              {portrait ? (
-                <figure className="hero-portrait">
-                  <picture>
-                    {portraitSrcSet && (
-                      <source
-                        srcSet={portraitSrcSet}
-                        sizes="(max-width: 760px) min(68vw, 22rem), (max-width: 900px) and (min-height: 850px) and (orientation: portrait) min(46vw, 23rem), min(34vw, 33.5rem)"
-                      />
-                    )}
-                    <Image
-                      className="hero-photo"
-                      src={portrait.src}
-                      alt={portrait.alt[locale]}
-                      width={portrait.width}
-                      height={portrait.height}
-                      loading="eager"
-                      fetchPriority="high"
+              <figure className="hero-portrait">
+                <picture>
+                  {portraitSrcSet && (
+                    <source
+                      srcSet={portraitSrcSet}
+                      sizes="(max-width: 760px) min(68vw, 22rem), (max-width: 900px) and (min-height: 850px) and (orientation: portrait) min(46vw, 23rem), (max-width: 1050px) 45vw, min(38vw, 33.5rem)"
                     />
-                  </picture>
-                </figure>
-              ) : (
-                <div className="hero-visual">
-                  <TechStack
-                    pauseLabel={labels.pauseHero}
-                    playLabel={labels.playHero}
+                  )}
+                  <Image
+                    className="hero-photo"
+                    src={portrait.src}
+                    alt={portrait.alt[locale]}
+                    width={portrait.width}
+                    height={portrait.height}
+                    loading="eager"
+                    fetchPriority="high"
                   />
-                </div>
-              )}
+                </picture>
+              </figure>
             </div>
             <div className="hero-foot mono">
               <span className="hero-location">
@@ -155,6 +135,25 @@ export function Portfolio({
               <div>
                 <p>{profile.degree[locale]}</p>
                 <p>{profile.university}</p>
+              </div>
+              <div className="education-progress">
+                <p className="mono">
+                  <span>{profile.educationStatus[locale]}</span>
+                  {profile.educationExpected && (
+                    <span>
+                      {labels.educationExpected} {profile.educationExpected}
+                    </span>
+                  )}
+                </p>
+                <span
+                  className="education-track"
+                  aria-hidden="true"
+                  style={
+                    {
+                      "--progress": profile.educationProgress,
+                    } as CSSProperties
+                  }
+                />
               </div>
             </div>
           </div>
@@ -265,9 +264,13 @@ export function Portfolio({
           <a className="contact-email" href={`mailto:${profile.contact.email}`}>
             {profile.contact.email}
           </a>
+          <a className="contact-phone" href={profile.contact.whatsapp.href}>
+            <span className="mono">WhatsApp</span>
+            {profile.contact.whatsapp.display}
+          </a>
           <div className="contact-links mono">
             {contacts
-              .filter((link) => link.label !== "E-mail")
+              .filter(({ label }) => label !== "E-mail" && label !== "WhatsApp")
               .map((link) => (
                 <a key={link.href} href={link.href}>
                   {link.label}

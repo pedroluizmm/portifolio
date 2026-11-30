@@ -1,6 +1,6 @@
 # Pedro Mariano · Portfólio profissional
 
-Portfólio bilíngue em Next.js App Router, React e TypeScript. A versão em português abre na raiz e a versão em inglês em `/en/`. O projeto usa CSS com tokens, fontes hospedadas junto ao site e animações nativas que respeitam a preferência de movimento reduzido.
+Portfólio bilíngue em Next.js (App Router), React e TypeScript, exportado como site estático. O português abre na raiz e o inglês em `/en/`. O currículo imprimível fica em `/curriculo/` e `/en/resume/`.
 
 ## Executar localmente
 
@@ -20,27 +20,66 @@ npm run format:check
 npm run build
 ```
 
+## Estrutura
+
+| Caminho                    | Conteúdo                                                     |
+| -------------------------- | ------------------------------------------------------------ |
+| `src/content/portfolio.ts` | Dados profissionais, contatos e textos nos dois idiomas      |
+| `src/app/tokens.css`       | Paleta Espresso Club e papéis de cor por seção               |
+| `src/app/globals.css`      | Layout, tipografia, componentes e responsividade             |
+| `src/components/`          | Página principal, navegação, currículo e documento           |
+| `public/assets/`           | Retrato em três larguras, ícone e imagem de compartilhamento |
+
 ## Atualizar conteúdo
 
-Edite [src/content/portfolio.ts](src/content/portfolio.ts) para manter os dados profissionais e os textos nos dois idiomas.
+Edite `src/content/portfolio.ts`.
 
-- **Foto profissional** — a abertura usa três versões WebP em `public/assets/`. Para trocar o retrato, atualize `profile.portrait` com o caminho, as dimensões, as variantes de tamanho e a descrição nos dois idiomas.
-- **Currículo** — as rotas `/curriculo/` e `/en/resume/` exibem versões imprimíveis. Preencha `profile.resume` para apontar os links a PDFs oficiais, se disponíveis.
-- **Trajetória profissional** — edite `experiences` para atualizar empresas, cargos, projetos e contribuições nos dois idiomas. Preencha `technologies` quando houver ferramentas confirmadas para a experiência.
-- **Contatos** — revise e confirme LinkedIn, GitHub e e-mail antes da publicação definitiva.
+- **Trajetória profissional**: `experiences` reúne empresas, cargos, projetos e contribuições. Preencha `technologies` só com ferramentas confirmadas.
+- **Formação**: `degree` e `educationStatus` descrevem o bacharelado em andamento. `educationProgress` (de 0 a 1) controla a barra do card. Para exibir a conclusão prevista, defina `educationExpected` com o ano.
+- **Contatos**: `contact` reúne e-mail, WhatsApp, LinkedIn e GitHub.
+- **Retrato**: `profile.portrait` aponta para as versões WebP em `public/assets/`. O fundo da foto é aquecido só por CSS, com multiplicação sobre um branco quente; o arquivo original não é alterado.
+- **Currículo**: preencha `profile.resume` para apontar os links a PDFs oficiais. Sem eles, os links levam à versão imprimível.
 
-## Publicação
+## Identidade visual: Espresso Club
 
-O comando `npm run build` exporta o site estático em `out/`. Na Vercel, use a configuração de Next.js e selecione `out` como diretório de saída. Em outro host estático, sirva `out/` com resolução de `index.html` em cada rota. Configure `NEXT_PUBLIC_SITE_URL` com o endereço público antes do build para gerar URLs canônicas, alternâncias de idioma e Open Graph com o domínio definitivo.
+| Token              | Cor       | Papel                                                     |
+| ------------------ | --------- | --------------------------------------------------------- |
+| `--espresso`       | `#30221F` | Texto principal e seção de trajetória                     |
+| `--cream`          | `#F0E5D5` | Abertura e seção Sobre                                    |
+| `--caramel`        | `#E9BA76` | Passe-partout do retrato e destaques sobre fundos escuros |
+| `--powder`         | `#C2D4E8` | Campo atrás do retrato, competências e tecnologias        |
+| `--terracotta`     | `#BE6048` | Acento gráfico (não usado em texto)                       |
+| `--roasted`        | `#62382D` | Seção de contato                                          |
+| `--terracotta-ink` | `#843D30` | Terracota para texto sobre creme (contraste 6,3:1)        |
 
-## Direção de arte
+As propostas Fig & Glacier e Olive Theory estão preservadas no histórico, na tag `paletas-auditadas`.
 
-A prévia usa Fig & Glacier na [página inicial](http://127.0.0.1:3000/). Compare a mesma composição em [Espresso Club](http://127.0.0.1:3000/espresso-club/) e [Olive Theory](http://127.0.0.1:3000/olive-theory/). O menu **Paletas** permite trocar de direção na seção em que você está. As cinco seções aparecem lado a lado no [comparativo visual](preview/direcao-de-arte/comparativo.webp). Os tokens semânticos ficam em [src/app/palettes.css](src/app/palettes.css).
+### Referências
 
-A composição usa tipografia serifada em contraste com o grid, tons claros de papel e camadas planas ao redor do retrato. Entre as referências estão a sobreposição da coleção Prada de outono/inverno 2026 e a relação entre cor e tipografia no trabalho do estúdio suíço Raffinerie. [Prada](https://www.prada.com/ch/en/pradasphere/fashion-shows/2026/fw-womenswear.html) · [Raffinerie](https://www.typographicposters.com/raffinerie)
+- A navegação e a linha do tempo, com cargos de um lado e detalhes do outro, partem do [portfólio de José Guilherme](https://jgbpedro.github.io/#resume).
+- O grid responsivo e o enquadramento do retrato com `object-fit` tiveram como referência o [portfólio de Joey Alan](https://joey-alan-portfolio.vercel.app/).
+- A relação entre cor e tipografia dialoga com o trabalho do estúdio suíço [Raffinerie](https://www.typographicposters.com/raffinerie) e com a sobreposição de planos da [coleção Prada FW 2026](https://www.prada.com/ch/en/pradasphere/fashion-shows/2026/fw-womenswear.html).
 
-A navegação e a linha do tempo, com cargos de um lado e detalhes de cada experiência do outro, partem do portfólio de José Guilherme. [Portfólio de José Guilherme](https://jgbpedro.github.io/#resume)
+## Publicação futura (não configurada)
 
-A abertura usa o retrato fornecido por Pedro, com o fundo original, recorte em CSS e entrada suave. O grid responsivo e o enquadramento com `object-fit` tiveram como referência a versão publicada do portfólio de Joey Alan. [Portfólio de Joey Alan](https://joey-alan-portfolio.vercel.app/)
+`npm run build` exporta o site estático em `out/`. Nada está publicado.
 
-A imagem de compartilhamento em `public/assets/social-cover.jpg` apresenta o retrato e a composição Fig & Glacier.
+### GitHub Pages em subpasta
+
+Para publicar em `https://pedroluizmm.github.io/portifolio/`:
+
+1. Crie o repositório `portifolio` no GitHub e envie este projeto.
+2. Gere o build com as variáveis abaixo, só com a origem em `NEXT_PUBLIC_SITE_URL`:
+
+   ```sh
+   NEXT_PUBLIC_SITE_URL=https://pedroluizmm.github.io NEXT_PUBLIC_BASE_PATH=/portifolio npm run build
+   ```
+
+3. Publique o conteúdo de `out/` pelo GitHub Actions (`actions/upload-pages-artifact` e `actions/deploy-pages`) ou numa branch `gh-pages`.
+4. Em **Settings → Pages**, escolha a origem correspondente.
+
+`NEXT_PUBLIC_BASE_PATH` prefixa rotas, retrato, ícone e imagem de compartilhamento. O arquivo `public/.nojekyll` impede que o GitHub Pages ignore a pasta `_next/`.
+
+### Domínio próprio
+
+Deixe `NEXT_PUBLIC_BASE_PATH` vazio e defina `NEXT_PUBLIC_SITE_URL` com o domínio, por exemplo `https://pedromariano.dev`.

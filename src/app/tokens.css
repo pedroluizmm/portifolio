@@ -1,0 +1,57 @@
+/*
+ * Espresso Club — identidade cromática do portfólio.
+ * Paleta base e papéis semânticos por superfície. Nenhuma outra cor
+ * deve ser introduzida fora deste arquivo.
+ */
+:root {
+  /* paleta oficial */
+  --espresso: #30221f;
+  --cream: #f0e5d5;
+  --caramel: #e9ba76;
+  --powder: #c2d4e8;
+  --terracotta: #be6048;
+  --roasted: #62382d;
+  /* terracota para texto sobre creme (6,3:1); a base #be6048 não passa AA */
+  --terracotta-ink: #843d30;
+
+  /* atalhos de uso geral */
+  --ink: var(--espresso);
+  --paper: var(--cream);
+  --line-light: color-mix(in srgb, var(--ink) 26%, var(--paper));
+}
+
+/* papéis por superfície: fundo, texto e destaque */
+:is([data-surface="hero"], .site-header[data-theme="hero"]) {
+  --surface: var(--cream);
+  --surface-ink: var(--espresso);
+  --surface-key: var(--terracotta-ink);
+}
+
+:is([data-surface="about"], .site-header[data-theme="about"]) {
+  --surface: var(--cream);
+  --surface-ink: var(--espresso);
+  --surface-key: var(--espresso);
+}
+
+:is([data-surface="experience"], .site-header[data-theme="experience"]) {
+  --surface: var(--espresso);
+  --surface-ink: var(--cream);
+  --surface-key: var(--caramel);
+}
+
+:is([data-surface="skills"], .site-header[data-theme="skills"]) {
+  --surface: var(--powder);
+  --surface-ink: var(--espresso);
+  --surface-key: var(--espresso);
+}
+
+:is([data-surface="contact"], .site-header[data-theme="contact"]) {
+  --surface: var(--roasted);
+  --surface-ink: var(--cream);
+  --surface-key: var(--caramel);
+}
+
+:where([data-surface], .site-header) {
+  --surface-muted: color-mix(in srgb, var(--surface-ink) 88%, var(--surface));
+  --surface-rule: color-mix(in srgb, var(--surface-ink) 29%, var(--surface));
+}

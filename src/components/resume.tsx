@@ -35,6 +35,9 @@ export function Resume({ locale }: { locale: Locale }) {
             <a href={`mailto:${profile.contact.email}`}>
               {profile.contact.email}
             </a>
+            <a href={profile.contact.whatsapp.href}>
+              {profile.contact.whatsapp.display}
+            </a>
             <a href={profile.contact.linkedin}>LinkedIn</a>
             <a href={profile.contact.github}>GitHub</a>
           </address>
@@ -67,7 +70,9 @@ export function Resume({ locale }: { locale: Locale }) {
           <h2 id="resume-education">{labels.education}</h2>
           <div>
             <h3>{profile.university}</h3>
-            <p>{profile.degree[locale]}</p>
+            <p>
+              {profile.degree[locale]} · {profile.educationStatus[locale]}
+            </p>
           </div>
         </section>
         <section className="resume-section" aria-labelledby="resume-skills">
